@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pot~
+.env
+.venv/
+venv/
+*.log
+.idea/
+.vscode/
+odoo-data/
+
+# Local Claude Code agents
+.claude/
