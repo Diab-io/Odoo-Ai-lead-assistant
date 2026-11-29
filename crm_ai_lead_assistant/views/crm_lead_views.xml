@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_ai" model="ir.ui.view">
+        <field name="name">crm.lead.form.ai.brief</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="ai_is_configured" invisible="1"/>
+                <button name="action_ai_brief" type="object" string="AI Brief"
+                        icon="fa-magic" class="btn-secondary"
+                        groups="sales_team.group_sale_salesman"
+                        invisible="not active or not ai_is_configured"
+                        help="Summarise this lead and draft a reply. Nothing is sent automatically."/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Brief" name="ai_brief"
+                      groups="sales_team.group_sale_salesman">
+                    <field name="ai_brief_stale" invisible="1"/>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not ai_brief_stale">
+                        <strong>New activity since this brief.</strong>
+                        Click "AI Brief" to refresh it.
+                    </div>
+                    <div class="text-muted" invisible="ai_brief_date">
+                        No brief yet. Click "AI Brief" in the header.
+                    </div>
+                    <group invisible="not ai_brief_date">
+                        <group>
+                            <field name="ai_brief_date"/>
+                            <field name="ai_brief_user_id"/>
+                            <field name="ai_brief_model"/>
+                            <field name="ai_sentiment"/>
+                        </group>
+                        <group>
+                            <field name="ai_next_step"/>
+                        </group>
+                    </group>
+                    <group invisible="not ai_brief_date">
+                        <field name="ai_summary" nolabel="0"/>
+                        <field name="ai_situation"/>
+                        <field name="ai_risks"/>
+                        <field name="ai_missing_info"/>
+                    </group>
+                    <group string="Reply draft" invisible="not ai_brief_date">
+                        <field name="ai_reply_subject"/>
+                        <field name="ai_reply_body"/>
+                    </group>
+                    <button name="action_ai_use_draft" type="object" string="Use this draft"
+                            class="btn-primary" icon="fa-envelope"
+                            invisible="not ai_reply_body"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

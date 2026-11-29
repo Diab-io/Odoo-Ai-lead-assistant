@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="crm_ai_log_menu" name="AI Brief Logs"
+              parent="crm.crm_menu_config" action="crm_ai_log_action"
+              groups="sales_team.group_sale_manager" sequence="90"/>
+</odoo>

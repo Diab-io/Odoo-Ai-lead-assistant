@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ai.brief</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="AI Brief" name="crm_ai_brief_setting_container">
+                    <setting id="crm_ai_provider_setting" string="AI Provider"
+                             help="Customer data is sent to this provider. Use an OpenAI-compatible local server (Ollama) to keep data in-house.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="crm_ai_provider" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_provider"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_model" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_model"/>
+                            </div>
+                            <div class="row mt8" groups="base.group_system">
+                                <label for="crm_ai_api_key" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_api_key" password="True"/>
+                            </div>
+                            <div class="row mt8" invisible="crm_ai_provider != 'openai_compatible'">
+                                <label for="crm_ai_base_url" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_base_url" placeholder="http://localhost:11434/v1"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="crm_ai_privacy_setting" string="Privacy"
+                             help="Controls what leaves your server.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="crm_ai_redact" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_redact"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_include_notes" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_include_notes"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_max_messages" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_max_messages"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="crm_ai_limits_setting" string="Limits and cost"
+                             help="Prices are per million tokens and only feed the cost estimate in the log.">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="crm_ai_max_output_tokens" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_max_output_tokens"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_timeout" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_timeout"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_price_in" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_price_in"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="crm_ai_price_out" class="col-lg-3 o_light_label"/>
+                                <field name="crm_ai_price_out"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
