@@ -1,0 +1,34 @@
+name: tests
+on: [push, pull_request]
+
+jobs:
+  odoo-18:
+    runs-on: ubuntu-22.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U odoo" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev libldap2-dev libsasl2-dev
+      - name: Get Odoo 18
+        run: git clone --depth 1 -b 18.0 https://github.com/odoo/odoo.git ../odoo
+      - name: Python dependencies
+        run: pip install -r ../odoo/requirements.txt
+      - name: Install module and run tests (provider is mocked, no API key needed)
+        run: >
+          python ../odoo/odoo-bin -d ci --addons-path=../odoo/addons,.
+          --db_host=localhost --db_user=odoo --db_password=odoo
+          -i crm_ai_lead_assistant --test-tags /crm_ai_lead_assistant
+          --stop-after-init --log-level=test

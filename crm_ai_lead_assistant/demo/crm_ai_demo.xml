@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_partner_adaeze" model="res.partner">
+            <field name="name">Adaeze Okafor</field>
+            <field name="email">adaeze@lagosfresh.example</field>
+            <field name="phone">+234 803 123 4567</field>
+            <field name="lang">en_US</field>
+        </record>
+        <record id="demo_partner_claire" model="res.partner">
+            <field name="name">Claire Dubois</field>
+            <field name="email">claire@boulangerie-dubois.example</field>
+            <field name="lang">fr_FR</field>
+        </record>
+
+        <record id="demo_lead_lagos" model="crm.lead">
+            <field name="name">Lagos Fresh Foods: Odoo Inventory + POS rollout</field>
+            <field name="type">opportunity</field>
+            <field name="partner_id" ref="demo_partner_adaeze"/>
+            <field name="expected_revenue">12000000</field>
+            <field name="probability">40</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="description">Three fresh food outlets in Lagos replacing spreadsheets with Odoo Inventory and POS.</field>
+        </record>
+
+        <record id="demo_msg_lagos_m1" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="demo_partner_adaeze"/>
+            <field name="body"><![CDATA[<p>Hello, we run three fresh food outlets in Lagos and want to replace our spreadsheets with Odoo Inventory and POS. Can you help? You can reach me on +234 803 123 4567.</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=21)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_msg_lagos_m2" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="base.partner_admin"/>
+            <field name="body"><![CDATA[<p>Thanks Adaeze, happy to help. I have attached a proposal covering Inventory, POS for 3 outlets and training. Let me know what you think.</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=19)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_msg_lagos_m3" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="demo_partner_adaeze"/>
+            <field name="body"><![CDATA[<p>Thank you. The proposal looks good. What is the total price, and can we pay in two instalments?</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=16)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_msg_lagos_m4" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="base.partner_admin"/>
+            <field name="body"><![CDATA[<p>The total is in the proposal. We can discuss instalments on a call this week.</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=14)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_msg_lagos_m5" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">comment</field>
+            <field name="subtype_id" ref="mail.mt_note"/>
+            <field name="author_id" ref="base.partner_admin"/>
+            <field name="body"><![CDATA[<p>Called Adaeze. Their accountant, Mr Bello, is worried about migrating the old stock data and the downtime during the switch.</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=13)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_msg_lagos_m6" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_lagos"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="demo_partner_adaeze"/>
+            <field name="body"><![CDATA[<p>Our accountant still has concerns about data migration. We need a few days to discuss internally.</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=10)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_lead_paris" model="crm.lead">
+            <field name="name">Boulangerie Dubois: logiciel de caisse</field>
+            <field name="type">opportunity</field>
+            <field name="partner_id" ref="demo_partner_claire"/>
+            <field name="lang_id" ref="base.lang_fr"/>
+            <field name="expected_revenue">8000</field>
+            <field name="probability">25</field>
+            <field name="user_id" ref="base.user_admin"/>
+        </record>
+        <record id="demo_msg_paris_m1" model="mail.message">
+            <field name="model">crm.lead</field>
+            <field name="res_id" ref="demo_lead_paris"/>
+            <field name="message_type">email</field>
+            <field name="subtype_id" ref="mail.mt_comment"/>
+            <field name="author_id" ref="demo_partner_claire"/>
+            <field name="body"><![CDATA[<p>Bonjour, nous cherchons un logiciel de caisse pour notre boulangerie. Pouvez-vous nous envoyer un devis et nous dire combien de temps dure l'installation ?</p>]]></field>
+            <field name="date" eval="(DateTime.now() - relativedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>
